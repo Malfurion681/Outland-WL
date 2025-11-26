@@ -1,0 +1,364 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile on the Outland WL platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user profile."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The user's first name, displayed on the site."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The user's last name, displayed on the site."
+        },
+        "username": {
+          "type": "string",
+          "description": "The user's unique username on the platform."
+        },
+        "profileImageUrl": {
+          "type": "string",
+          "description": "URL of the user's profile image.",
+          "format": "uri"
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address. Must be unique.",
+          "format": "email"
+        },
+        "role": {
+          "type": "string",
+          "description": "The user's role on the platform.",
+          "enum": [
+            "user",
+            "Fondateur",
+            "Super Admin",
+            "Admin Pole Légal",
+            "Admin Pole Illégal",
+            "modérateur",
+            "helpeur",
+            "animateur",
+            "community manager",
+            "Membre"
+          ],
+          "default": "user"
+        },
+        "banned": {
+          "type": "boolean",
+          "description": "Indicates if the user is banned.",
+          "default": false
+        },
+        "lastLogin": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the user's last successful login."
+        },
+        "permissions": {
+          "type": "object",
+          "description": "Granular permissions for staff members.",
+          "properties": {
+            "canManageWhitelist": {
+              "type": "boolean"
+            },
+            "canBanUsers": {
+              "type": "boolean"
+            },
+            "canEditRoles": {
+              "type": "boolean"
+            },
+            "canDeleteMessages": {
+              "type": "boolean"
+            },
+            "canPostAnnouncements": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "username",
+        "email"
+      ]
+    },
+    "StaffNotification": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "StaffNotification",
+      "type": "object",
+      "description": "A notification sent from a staff member to a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the notification."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "The UID of the staff member who sent the notification."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "The display name of the staff member."
+        },
+        "message": {
+          "type": "string",
+          "description": "The content of the message."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the notification was sent."
+        },
+        "read": {
+          "type": "boolean",
+          "description": "Indicates if the user has read the notification.",
+          "default": false
+        }
+      },
+      "required": [
+        "id",
+        "senderId",
+        "senderName",
+        "message",
+        "timestamp"
+      ]
+    },
+    "IntranetPost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "IntranetPost",
+      "type": "object",
+      "description": "A post on the intranet social feed.",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "The UID of the user who created the post."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "The display name of the author."
+        },
+        "authorAvatarUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the author's avatar."
+        },
+        "authorRole": {
+          "type": "string",
+          "description": "The role of the author at the time of posting."
+        },
+        "content": {
+          "type": "string",
+          "description": "The text content of the post."
+        },
+        "imageUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of an image attached to the post."
+        },
+        "videoUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of a video attached to the post."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the post was created."
+        },
+        "likes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "An array of user UIDs who have liked the post."
+        },
+        "commentCount": {
+          "type": "number",
+          "description": "The number of comments on the post."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "content",
+        "createdAt",
+        "likes",
+        "commentCount"
+      ]
+    },
+    "IntranetComment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "IntranetComment",
+      "type": "object",
+      "description": "A comment on an intranet post.",
+      "properties": {
+        "postId": {
+          "type": "string"
+        },
+        "authorId": {
+          "type": "string"
+        },
+        "authorName": {
+          "type": "string"
+        },
+        "authorAvatarUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "authorRole": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "postId",
+        "authorId",
+        "authorName",
+        "content",
+        "createdAt"
+      ]
+    },
+    "UpdatePost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UpdatePost",
+      "type": "object",
+      "description": "A server update or announcement post.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the post."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the update."
+        },
+        "content": {
+          "type": "string",
+          "description": "The full content of the update post."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the update.",
+          "enum": [
+            "server-updates",
+            "rules-updates"
+          ]
+        },
+        "authorId": {
+          "type": "string",
+          "description": "The UID of the staff member who created the post."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "The display name of the staff member."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the post was created."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "content",
+        "category",
+        "authorId",
+        "authorName",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}/profile",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile data. The 'userId' parameter corresponds to the Firebase Auth UID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/notifications/{notificationId}",
+        "definition": {
+          "entityName": "StaffNotification",
+          "schema": {
+            "$ref": "#/backend/entities/StaffNotification"
+          },
+          "description": "Stores notifications sent from staff to a user. Only readable by the user and writable by staff.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user receiving the notification."
+            },
+            {
+              "name": "notificationId",
+              "description": "The unique ID of the notification."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/intranet-posts/{postId}",
+        "definition": {
+          "entityName": "IntranetPost",
+          "schema": {
+            "$ref": "#/backend/entities/IntranetPost"
+          },
+          "description": "Stores all posts for the main intranet feed."
+        }
+      },
+      {
+        "path": "/intranet-posts/{postId}/comments/{commentId}",
+        "definition": {
+          "entityName": "IntranetComment",
+          "schema": {
+            "$ref": "#/backend/entities/IntranetComment"
+          },
+          "description": "Stores comments for a specific intranet post."
+        }
+      },
+      {
+        "path": "/updates/{updateId}",
+        "definition": {
+          "entityName": "UpdatePost",
+          "schema": {
+            "$ref": "#/backend/entities/UpdatePost"
+          },
+          "description": "Stores all server and rule updates. Read by everyone, writable only by staff with permission."
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to manage user profiles securely and efficiently, including roles and notifications. User profiles are owned by the user but can be modified by admins. Notifications are private to each user but can be created by staff members. A top-level 'intranet-posts' collection is added for the social feed, with a subcollection for comments on each post. A new 'updates' collection has been added to store server announcements dynamically."
+  }
+}
+    
